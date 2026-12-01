@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import type { DentalService } from '../../types/index.js';
+import Button from '../ui/Button.astro';
+import IconArrow from '../ui/IconArrow.astro';
+
+interface Props {
+  service: DentalService;
+}
+
+const { service } = Astro.props;
+---
+<article
+  class="group bg-[var(--color-bg-surface)] border border-[var(--color-border)] rounded-none p-4 md:p-6 shadow-none flex flex-col gap-4 h-full"
+>
+  <h3 class="text-lg md:text-xl font-bold uppercase tracking-normal text-[var(--color-primary)] font-[family-name:var(--font-heading)]">
+    {service.title}
+  </h3>
+
+  <div class="aspect-[4/5] w-full overflow-hidden bg-[var(--color-bg-surface-elevated)]">
+    <Image
+      src={service.image}
+      alt={service.imageAlt}
+      width={600}
+      height={750}
+      class="w-full h-full object-cover motion-safe:transition-transform motion-safe:duration-300 group-hover:scale-105"
+    />
+  </div>
+
+  <p class="text-sm font-normal leading-relaxed text-[var(--color-secondary)] line-clamp-2">
+    {service.summary}
+  </p>
+
+  <Button variant="primary" size="md" href={service.ctaHref} class="mt-auto w-full justify-between">
+    <span>{service.ctaLabel}</span>
+    <IconArrow direction="right" class="w-4 h-4" />
+  </Button>
+</article>

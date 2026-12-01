@@ -1,0 +1,67 @@
+---
+import { dentalServices } from '../../data/clinic-data.js';
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import ServiceCard from '../cards/ServiceCard.astro';
+import Button from '../ui/Button.astro';
+import IconArrow from '../ui/IconArrow.astro';
+---
+<section id="servicios" class="py-16 md:py-24 bg-[var(--color-bg-main)]">
+  <Container>
+    <SectionHeading
+      title="Especialidades Odontológicas"
+      subtitle="Tratamientos planificados con precisión clínica y enfoque preventivo para cada etapa de tu salud bucal."
+      align="center"
+      class="mb-12 md:mb-16"
+    />
+
+    <div class="relative">
+      <button
+        type="button"
+        id="services-prev"
+        aria-label="Ver servicio anterior"
+        class="hidden md:inline-flex items-center justify-center w-11 h-11 rounded-full bg-[var(--color-bg-surface)] border border-[var(--color-border)] text-[var(--color-primary)] hover:bg-[var(--color-accent)] hover:border-[var(--color-accent)] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] absolute -left-5 top-1/2 -translate-y-1/2 z-10 shadow-sm"
+      >
+        <IconArrow direction="left" class="w-5 h-5" />
+      </button>
+
+      <div
+        id="services-track"
+        class="flex overflow-x-auto snap-x snap-mandatory gap-4 md:gap-6 pb-4 -mx-4 px-4 md:mx-0 md:px-0 scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {dentalServices.map((service) => (
+          <div class="w-[85%] sm:w-[70%] md:w-[44%] lg:w-[29%] shrink-0 snap-center md:snap-start">
+            <ServiceCard service={service} />
+          </div>
+        ))}
+      </div>
+
+      <button
+        type="button"
+        id="services-next"
+        aria-label="Ver siguiente servicio"
+        class="hidden md:inline-flex items-center justify-center w-11 h-11 rounded-full bg-[var(--color-bg-surface)] border border-[var(--color-border)] text-[var(--color-primary)] hover:bg-[var(--color-accent)] hover:border-[var(--color-accent)] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] absolute -right-5 top-1/2 -translate-y-1/2 z-10 shadow-sm"
+      >
+        <IconArrow direction="right" class="w-5 h-5" />
+      </button>
+    </div>
+
+    <div class="mt-10 md:mt-12 flex justify-center">
+      <Button variant="outline" size="md" href="#contacto">
+        Solicitar evaluación clínica
+      </Button>
+    </div>
+  </Container>
+</section>
+
+<script>
+  const track = document.getElementById('services-track');
+  const prevBtn = document.getElementById('services-prev');
+  const nextBtn = document.getElementById('services-next');
+
+  if (track && prevBtn && nextBtn) {
+    const getStep = () => Math.max(300, track.clientWidth * 0.32);
+    prevBtn.addEventListener('click', () => track.scrollBy({ left: -getStep(), behavior: 'smooth' }));
+    nextBtn.addEventListener('click', () => track.scrollBy({ left: getStep(), behavior: 'smooth' }));
+  }
+</script>

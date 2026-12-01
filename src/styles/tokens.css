@@ -1,0 +1,42 @@
+/* Tokens de diseño deterministas generados por @chalo_l/sapi */
+/* Regla cromática 60-30-10 y Tailwind CSS v4 (100% CSS) */
+
+@import "tailwindcss";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+
+@theme {
+  /* Paleta 60-30-10 Corporativa */
+  --color-bg-main: #F4F4F4;
+  --color-primary: #303841;
+  --color-accent: #00B7B5;
+
+  /* Tokens Derivados en Armonía Neutra */
+  --color-bg-surface: #FFFFFF;
+  --color-bg-surface-elevated: #EAEAEA;
+  --color-secondary: #4A545F;
+  --color-border: #D9DCDF;
+  --color-accent-hover: #009E9C;
+  --color-accent-dark: #007A78;
+
+  /* Tipografías */
+  --font-heading: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg-main);
+  color: var(--color-primary);
+  font-family: var(--font-body);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}

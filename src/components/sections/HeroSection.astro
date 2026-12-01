@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import { heroData } from '../../data/clinic-data.js';
+import Container from '../ui/Container.astro';
+import Button from '../ui/Button.astro';
+import IconArrow from '../ui/IconArrow.astro';
+---
+<section
+  id="inicio"
+  class="relative min-h-[calc(100svh-4.5rem)] md:min-h-dvh flex flex-col justify-end pt-28 pb-12 md:pb-16 overflow-hidden bg-[var(--color-primary)]"
+>
+  <Image
+    src={heroData.image}
+    alt={heroData.imageAlt}
+    width={1600}
+    height={900}
+    loading="eager"
+    fetchpriority="high"
+    class="absolute inset-0 w-full h-full object-cover z-0"
+  />
+  <div
+    aria-hidden="true"
+    class="absolute inset-0 bg-gradient-to-t from-[var(--color-primary)]/90 via-[var(--color-primary)]/55 to-[var(--color-primary)]/40 z-0"
+  />
+
+  <Container class="relative z-10 flex flex-col gap-12 md:gap-16">
+    <ul
+      class="flex flex-wrap items-center justify-between gap-4 border-y border-[var(--color-bg-surface)]/25 py-4 text-xs md:text-sm font-medium uppercase tracking-wider text-[var(--color-bg-main)]"
+    >
+      {heroData.concepts.map((concept) => (
+        <li>{concept}</li>
+      ))}
+    </ul>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+      <div class="lg:col-span-7">
+        <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold uppercase tracking-tight leading-none text-[var(--color-bg-surface)] font-[family-name:var(--font-heading)]">
+          {heroData.headline}
+        </h1>
+      </div>
+
+      <div class="lg:col-span-5 flex flex-col items-start gap-6">
+        <p class="text-sm md:text-base font-normal leading-relaxed text-[var(--color-bg-main)] max-w-md">
+          {heroData.subheadline}
+        </p>
+        <Button variant="primary" size="lg" href={heroData.ctaHref}>
+          <span>{heroData.ctaLabel}</span>
+          <IconArrow direction="up-right" class="w-5 h-5" />
+        </Button>
+      </div>
+    </div>
+  </Container>
+</section>

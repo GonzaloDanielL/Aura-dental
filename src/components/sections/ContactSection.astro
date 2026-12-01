@@ -1,0 +1,81 @@
+---
+import { contactInfo } from '../../data/clinic-data.js';
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Button from '../ui/Button.astro';
+import IconArrow from '../ui/IconArrow.astro';
+
+const mapUrl = `https://maps.google.com/maps?q=${encodeURIComponent(contactInfo.mapQuery)}&output=embed`;
+---
+<section id="contacto" class="py-16 md:py-24 bg-[var(--color-bg-surface)]">
+  <Container>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-start">
+      <div class="w-full overflow-hidden border border-[var(--color-border)] bg-[var(--color-bg-main)]">
+        <iframe
+          src={mapUrl}
+          title="Mapa de ubicación de Aura Dental en Chimbote"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          class="w-full max-w-full h-72 md:h-[420px] block border-0"
+        ></iframe>
+      </div>
+
+      <div class="flex flex-col gap-8">
+        <SectionHeading title={contactInfo.heading} align="left" />
+
+        <dl class="flex flex-col gap-4 border-t border-[var(--color-border)] pt-6 text-sm md:text-base">
+          <div class="flex flex-col gap-1">
+            <dt class="text-xs font-semibold uppercase tracking-wider text-[var(--color-secondary)]">
+              Dirección
+            </dt>
+            <dd class="text-[var(--color-primary)] font-medium">{contactInfo.address}</dd>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="flex flex-col gap-1">
+              <dt class="text-xs font-semibold uppercase tracking-wider text-[var(--color-secondary)]">
+                Teléfono
+              </dt>
+              <dd class="text-[var(--color-primary)] font-medium">{contactInfo.phone}</dd>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <dt class="text-xs font-semibold uppercase tracking-wider text-[var(--color-secondary)]">
+                Correo Electrónico
+              </dt>
+              <dd class="text-[var(--color-primary)] font-medium">{contactInfo.email}</dd>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <dt class="text-xs font-semibold uppercase tracking-wider text-[var(--color-secondary)]">
+              Acceso y Atención
+            </dt>
+            <dd class="text-[var(--color-secondary)]">{contactInfo.accessNote}</dd>
+          </div>
+        </dl>
+
+        <div>
+          <h3 class="text-base md:text-lg font-bold uppercase tracking-normal text-[var(--color-primary)] font-[family-name:var(--font-heading)] mb-3">
+            Horarios de Atención
+          </h3>
+          <div class="border-t border-[var(--color-border)]">
+            {contactInfo.schedule.map((row) => (
+              <div class="flex items-center justify-between gap-4 py-3 border-b border-[var(--color-border)] text-sm md:text-base">
+                <span class="font-medium text-[var(--color-primary)]">{row.days}</span>
+                <span class="text-[var(--color-secondary)] text-right">{row.hours}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <Button variant="primary" size="md" href="#contacto">
+            <span>WhatsApp: {contactInfo.whatsapp}</span>
+            <IconArrow direction="up-right" class="w-4 h-4" />
+          </Button>
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>

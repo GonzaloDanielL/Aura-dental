@@ -1,0 +1,47 @@
+---
+import { siteMetadata } from '../../data/site-config.js';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import '../../styles/tokens.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${siteMetadata.name} | ${siteMetadata.tagline}`,
+  description = siteMetadata.description,
+} = Astro.props;
+
+const schemaData = {
+  '@context': 'https://schema.org',
+  '@type': 'Dentist',
+  name: siteMetadata.name,
+  description: siteMetadata.description,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Chimbote',
+    addressRegion: 'Áncash',
+    addressCountry: 'PE',
+  },
+};
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json" set:html={JSON.stringify(schemaData)} />
+  </head>
+  <body class="bg-[var(--color-bg-main)] text-[var(--color-primary)] min-h-screen flex flex-col overflow-x-hidden">
+    <Header />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

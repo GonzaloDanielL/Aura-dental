@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import type { TestimonialItem } from '../../types/index.js';
+
+interface Props {
+  testimonial: TestimonialItem;
+  class?: string;
+}
+
+const { testimonial, class: className = '' } = Astro.props;
+---
+<article
+  class={`bg-[var(--color-bg-surface)] p-6 md:p-8 flex flex-col justify-between gap-6 h-full ${className}`}
+>
+  <blockquote class="text-base md:text-lg font-normal leading-relaxed text-[var(--color-primary)] line-clamp-5">
+    "{testimonial.quote}"
+  </blockquote>
+
+  <div class="flex items-end justify-between gap-4 mt-auto pt-4">
+    <div class="min-w-0">
+      <p class="text-sm md:text-base font-bold uppercase tracking-normal text-[var(--color-primary)] font-[family-name:var(--font-heading)]">
+        {testimonial.authorName}
+      </p>
+      <p class="text-xs md:text-sm text-[var(--color-secondary)] mt-1">
+        {testimonial.authorDetail}
+      </p>
+    </div>
+
+    <div class="w-20 md:w-24 aspect-[3/4] shrink-0 overflow-hidden bg-[var(--color-bg-surface-elevated)]">
+      <Image
+        src={testimonial.image}
+        alt={testimonial.imageAlt}
+        width={240}
+        height={320}
+        class="w-full h-full object-cover"
+      />
+    </div>
+  </div>
+</article>

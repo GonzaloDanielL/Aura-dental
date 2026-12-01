@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import { aboutHighlight } from '../../data/clinic-data.js';
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Button from '../ui/Button.astro';
+import IconArrow from '../ui/IconArrow.astro';
+---
+<section id="nosotros" class="py-16 md:py-24 bg-[var(--color-bg-surface)]">
+  <Container>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+      <div class="order-2 lg:order-1 lg:col-span-5 flex flex-col justify-between gap-8">
+        <SectionHeading title={aboutHighlight.heading} align="left" />
+
+        <div class="flex flex-col items-start gap-6">
+          <p class="text-sm md:text-base font-normal leading-relaxed text-[var(--color-secondary)]">
+            {aboutHighlight.description}
+          </p>
+          <Button variant="primary" size="md" href={aboutHighlight.ctaHref}>
+            <span>{aboutHighlight.ctaLabel}</span>
+            <IconArrow direction="right" class="w-4 h-4" />
+          </Button>
+        </div>
+      </div>
+
+      <div class="order-1 lg:order-2 lg:col-span-7">
+        <div class="aspect-[3/5] max-h-[640px] w-full overflow-hidden bg-[var(--color-bg-surface-elevated)]">
+          <Image
+            src={aboutHighlight.image}
+            alt={aboutHighlight.imageAlt}
+            width={900}
+            height={1500}
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>
