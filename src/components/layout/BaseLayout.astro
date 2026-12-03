@@ -1,8 +1,8 @@
 ---
-import { siteMetadata } from '../../data/site-config.js';
-import Header from './Header.astro';
-import Footer from './Footer.astro';
-import '../../styles/tokens.css';
+import { siteMetadata } from "../../data/site-config.js";
+import Header from "./Header.astro";
+import Footer from "./Footer.astro";
+import "../../styles/tokens.css";
 
 interface Props {
   title?: string;
@@ -15,18 +15,19 @@ const {
 } = Astro.props;
 
 const schemaData = {
-  '@context': 'https://schema.org',
-  '@type': 'Dentist',
+  "@context": "https://schema.org",
+  "@type": "Dentist",
   name: siteMetadata.name,
   description: siteMetadata.description,
   address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Chimbote',
-    addressRegion: 'Áncash',
-    addressCountry: 'PE',
+    "@type": "PostalAddress",
+    addressLocality: "Chimbote",
+    addressRegion: "Áncash",
+    addressCountry: "PE",
   },
 };
 ---
+
 <!doctype html>
 <html lang="es">
   <head>
@@ -37,7 +38,7 @@ const schemaData = {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script type="application/ld+json" set:html={JSON.stringify(schemaData)} />
   </head>
-  <body class="bg-[var(--color-bg-main)] text-[var(--color-primary)] min-h-screen flex flex-col overflow-x-hidden">
+  <body class="bg-[var(--color-bg-main)] text-[var(--color-primary)] flex flex-col">
     <Header />
     <main class="flex-1">
       <slot />

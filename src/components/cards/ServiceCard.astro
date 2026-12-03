@@ -11,19 +11,19 @@ interface Props {
 const { service } = Astro.props;
 ---
 <article
-  class="group bg-[var(--color-bg-surface)] border border-[var(--color-border)] rounded-none p-4 md:p-6 shadow-none flex flex-col gap-4 h-full"
+  class="group bg-[var(--color-bg-surface)] border border-[var(--color-border)] p-4 md:p-6 shadow-none flex flex-col gap-4 h-full rounded-2xl"
 >
   <h3 class="text-lg md:text-xl font-bold uppercase tracking-normal text-[var(--color-primary)] font-[family-name:var(--font-heading)]">
     {service.title}
   </h3>
 
-  <div class="aspect-[4/5] w-full overflow-hidden bg-[var(--color-bg-surface-elevated)]">
+  <div class="aspect-[4/5] w-full overflow-hidden rounded-2xl">
     <Image
       src={service.image}
       alt={service.imageAlt}
       width={600}
       height={750}
-      class="w-full h-full object-cover motion-safe:transition-transform motion-safe:duration-300 group-hover:scale-105"
+      class="w-full h-full object-cover motion-safe:transition-transform motion-safe:duration-300 group-hover:scale-105 rounded-2xl"
     />
   </div>
 

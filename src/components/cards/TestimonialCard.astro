@@ -10,14 +10,14 @@ interface Props {
 const { testimonial, class: className = '' } = Astro.props;
 ---
 <article
-  class={`bg-[var(--color-bg-surface)] p-6 md:p-8 flex flex-col justify-between gap-6 h-full ${className}`}
+  class={`bg-[var(--color-bg-surface)] p-6 md:p-8 flex flex-col justify-between gap-6 h-full rounded-2xl border border-[var(--color-border)] ${className}`}
 >
-  <blockquote class="text-base md:text-lg font-normal leading-relaxed text-[var(--color-primary)] line-clamp-5">
+  <blockquote class="text-base md:text-lg font-normal leading-relaxed text-primary/80 line-clamp-5">
     "{testimonial.quote}"
   </blockquote>
 
   <div class="flex items-end justify-between gap-4 mt-auto pt-4">
-    <div class="min-w-0">
+    <div class="min-w-0 pl-3 border-l-4 border-accent">
       <p class="text-sm md:text-base font-bold uppercase tracking-normal text-[var(--color-primary)] font-[family-name:var(--font-heading)]">
         {testimonial.authorName}
       </p>

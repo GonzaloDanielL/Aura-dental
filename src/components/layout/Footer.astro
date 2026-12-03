@@ -1,55 +1,56 @@
 ---
-import { Image } from 'astro:assets';
-import { siteMetadata, footerNavigation } from '../../data/site-config.js';
-import { footerVisual, contactInfo } from '../../data/clinic-data.js';
-import Container from '../ui/Container.astro';
-import ClinicLogo from '../ui/ClinicLogo.astro';
+import { Image } from "astro:assets";
+import { siteMetadata, footerNavigation } from "../../data/site-config.js";
+import { footerVisual, contactInfo } from "../../data/clinic-data.js";
+import Container from "../ui/Container.astro";
+import ClinicLogo from "../ui/ClinicLogo.astro";
 ---
-<footer class="relative mt-16 md:mt-24 bg-[var(--color-primary)] text-[var(--color-bg-surface)] pt-0 pb-12">
-  <Container>
-    <div class="-translate-y-10 md:-translate-y-14 mb-4 md:mb-6">
-      <div class="w-full max-w-4xl mx-auto overflow-hidden border border-[var(--color-border)] bg-[var(--color-bg-surface)] shadow-md">
-        <Image
-          src={footerVisual.image}
-          alt={footerVisual.imageAlt}
-          width={1200}
-          height={675}
-          class="w-full h-44 sm:h-56 md:h-64 object-cover block"
-        />
-      </div>
+
+<Container class="bg-primary text-bg-surface">
+  <div class="-translate-y-10 md:-translate-y-14 mb-4">
+    <div class="w-full max-w-4xl mx-auto overflow-hidden border border-[var(--color-border)] bg-[var(--color-bg-surface)] shadow-md">
+      <Image
+        src={footerVisual.image}
+        alt={footerVisual.imageAlt}
+        width={1200}
+        height={675}
+        class="w-full h-44 sm:h-56 md:h-64 object-cover block"
+      />
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10">
+    <div class="md:col-span-6 flex flex-col gap-3">
+      <ClinicLogo light />
+      <p class="text-sm text-[var(--color-bg-main)]/80 max-w-md leading-relaxed">
+        {siteMetadata.description}
+      </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10">
-      <div class="md:col-span-6 flex flex-col gap-3">
-        <ClinicLogo light />
-        <p class="text-sm text-[var(--color-bg-main)]/80 max-w-md leading-relaxed">
-          {siteMetadata.description}
-        </p>
-      </div>
-
-      <div class="md:col-span-6 flex flex-col md:items-end justify-end gap-2 text-xs md:text-sm text-[var(--color-bg-main)]/80">
-        <p>{contactInfo.address}</p>
-        <p>Teléfono: {contactInfo.phone}</p>
-      </div>
+    <div class="md:col-span-6 flex flex-col md:items-end justify-end gap-2 text-xs md:text-sm text-[var(--color-bg-main)]/80">
+      <p>{contactInfo.address}</p>
+      <p>Teléfono: {contactInfo.phone}</p>
     </div>
+  </div>
 
-    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-6 border-t border-[var(--color-bg-surface)]/15 text-xs text-[var(--color-bg-main)]/75">
-      <nav aria-label="Navegación de pie de página">
-        <ul class="flex flex-wrap items-center gap-4 md:gap-6">
-          {footerNavigation.map((item) => (
-            <li>
-              <a
-                href={item.href}
-                class="hover:text-[var(--color-accent)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded-sm"
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+  <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-6 border-t border-[var(--color-bg-surface)]/15 text-xs text-[var(--color-bg-main)]/75">
+    <nav aria-label="Navegación de pie de página">
+      <ul class="flex flex-wrap items-center gap-4 md:gap-6">
+        {footerNavigation.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="hover:text-[var(--color-accent)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] rounded-sm"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
 
-      <p>© {new Date().getFullYear()} {siteMetadata.name} — {siteMetadata.city}.</p>
-    </div>
-  </Container>
-</footer>
+    <p>
+      © {new Date().getFullYear()} {siteMetadata.name} — {siteMetadata.city}.
+    </p>
+  </div>
+</Container>

@@ -9,9 +9,9 @@ import IconArrow from "../ui/IconArrow.astro";
 
 <header
   id="contenedor-header"
-  class="fixed top-0 inset-x-0 z-30 py-4 pointer-events-none"
+  class="fixed top-0 inset-x-0 z-30 py-8 pointer-events-none opacity-0 header-container"
 >
-  <Container class="flex items-center justify-between gap-4">
+  <div class="w-full max-w-8xl mx-auto px-4 sm:px-6 lg:px-20 flex items-center justify-between gap-4">
     <div class="pointer-events-auto bg-[var(--color-bg-surface)]/95 backdrop-blur-md border border-[var(--color-border)] rounded-full px-4 py-2 shadow-sm">
       <ClinicLogo />
     </div>
@@ -21,9 +21,10 @@ import IconArrow from "../ui/IconArrow.astro";
         variant="primary"
         size="sm"
         href="#contacto"
-        class="hidden sm:inline-flex shadow-sm"
+        aria-label="Agendar cita"
+        class="inline-flex shadow-sm"
       >
-        <span>Agendar cita</span>
+        <span class="header-label hidden sm:inline">Agendar cita</span>
         <IconArrow direction="up-right" class="w-4 h-4" />
       </Button>
 
@@ -35,7 +36,7 @@ import IconArrow from "../ui/IconArrow.astro";
         aria-label="Abrir menú de navegación"
         class="inline-flex items-center gap-2 rounded-full bg-[var(--color-bg-surface)]/95 backdrop-blur-md border border-[var(--color-border)] px-4 py-2 text-xs md:text-sm font-semibold uppercase tracking-normal text-[var(--color-primary)] hover:bg-[var(--color-bg-surface-elevated)] transition-colors duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] min-h-[44px] shadow-sm"
       >
-        <span>Menú</span>
+        <span class="header-label hidden sm:inline">Menú</span>
         <svg
           aria-hidden="true"
           class="w-5 h-5"
@@ -50,7 +51,7 @@ import IconArrow from "../ui/IconArrow.astro";
         </svg>
       </button>
     </div>
-  </Container>
+  </div>
 </header>
 
 <div
@@ -121,6 +122,7 @@ import IconArrow from "../ui/IconArrow.astro";
 </div>
 
 <script>
+  import { gsap } from "gsap";
   const openBtn = document.getElementById("menu-open-btn");
   const closeBtn = document.getElementById("menu-close-btn");
   const drawer = document.getElementById("nav-drawer");
@@ -128,6 +130,20 @@ import IconArrow from "../ui/IconArrow.astro";
   const drawerLinks = document.querySelectorAll(".drawer-link");
   const TRANSITION_DURATION_MS = 300;
   let closeTimeout: ReturnType<typeof setTimeout> | undefined;
+
+  gsap.fromTo(
+    ".header-container",
+    {
+      y: -100,
+      opacity: 0,
+    },
+    {
+      y: 0,
+      opacity: 1,
+      duration: 1,
+      ease: "power3.in",
+    },
+  );
 
   function openMenu() {
     if (!drawer || !drawerPanel || !openBtn) return;
@@ -149,7 +165,13 @@ import IconArrow from "../ui/IconArrow.astro";
   }
 
   function closeMenu() {
-    if (!drawer || !drawerPanel || !openBtn || drawer.classList.contains("hidden")) return;
+    if (
+      !drawer ||
+      !drawerPanel ||
+      !openBtn ||
+      drawer.classList.contains("hidden")
+    )
+      return;
     clearTimeout(closeTimeout);
 
     drawer.classList.remove("opacity-100");
@@ -177,4 +199,71 @@ import IconArrow from "../ui/IconArrow.astro";
       closeMenu();
     }
   });
+
+  const header = document.getElementById("contenedor-header");
+  const headerLabels = header
+    ? Array.from(header.querySelectorAll<HTMLElement>('.header-label, a[href="#inicio"] span'))
+    : [];
+  const desktopMq = window.matchMedia("(min-width: 640px)");
+  let isScrolled: boolean | null = null;
+
+  function updateHeaderScrollState(animate = true) {
+    if (!header) return;
+    const nextScrolled = window.scrollY > 0;
+    if (nextScrolled === isScrolled) return;
+    isScrolled = nextScrolled;
+    header.dataset.scrolled = isScrolled ? "true" : "false";
+
+    if (!desktopMq.matches || headerLabels.length === 0) return;
+
+    gsap.killTweensOf(headerLabels);
+
+    if (isScrolled) {
+      if (!animate) {
+        gsap.set(headerLabels, { display: "none", width: 0, opacity: 0 });
+        return;
+      }
+      gsap.to(headerLabels, {
+        width: 0,
+        opacity: 0,
+        duration: 0.25,
+        ease: "power2.out",
+        onComplete: () => {
+          if (isScrolled) gsap.set(headerLabels, { display: "none" });
+        },
+      });
+    } else {
+      if (!animate) {
+        gsap.set(headerLabels, { clearProps: "width,display,opacity" });
+        return;
+      }
+      gsap.set(headerLabels, { display: "inline-block", width: 0, opacity: 0 });
+      gsap.to(headerLabels, {
+        width: "auto",
+        opacity: 1,
+        duration: 0.3,
+        ease: "power2.out",
+        clearProps: "width,display,opacity",
+      });
+    }
+  }
+
+  updateHeaderScrollState(false);
+  window.addEventListener("scroll", () => updateHeaderScrollState(true), { passive: true });
 </script>
+
+<style>
+  @media (max-width: 639px) {
+    #contenedor-header :global(a[href="#inicio"] span) {
+      display: none;
+    }
+  }
+
+  @media (min-width: 640px) {
+    #contenedor-header .header-label,
+    #contenedor-header :global(a[href="#inicio"] span) {
+      overflow: hidden;
+      white-space: nowrap;
+    }
+  }
+</style>

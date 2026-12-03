@@ -1,9 +1,10 @@
 ---
 interface Props {
   class?: string;
+  id?: string;
 }
-const { class: className = '' } = Astro.props;
+const { class: className = '', id = '' } = Astro.props;
 ---
-<div class={`w-full max-w-8xl mx-auto px-4 sm:px-6 lg:px-20 ${className}`}>
+<section class={`w-full max-w-8xl mx-auto px-4 sm:px-6 lg:px-20 py-16 md:py-24 lg:py-32 ${className}`} id={id}>
   <slot />
-</div>
+</section>
